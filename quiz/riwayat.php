@@ -1,13 +1,9 @@
 <?php
 include "koneksi.php";
-
 $tanggal_awal = "";
 $tanggal_akhir = "";
-
 $query = "SELECT * FROM transaksi WHERE 1=1";
-
 if (isset($_GET['cari'])) {
-
     $tanggal_awal = $_GET['tanggal_awal'];
     $tanggal_akhir = $_GET['tanggal_akhir'];
 
@@ -17,38 +13,26 @@ if (isset($_GET['cari'])) {
 }
 
 $query .= " ORDER BY id DESC";
-
 $data = mysqli_query($koneksi, $query);
 ?>
 
 <h2>Riwayat Transaksi</h2>
-
 <a href="index.php">Kembali</a>
-
 <br><br>
 
 <h3>Filter Riwayat Transaksi</h3>
-
 <form method="GET">
 
     Dari Tanggal:
-    <input type="date" name="tanggal_awal"
-    value="<?php echo $tanggal_awal; ?>" required>
-
+    <input type="date" name="tanggal_awal" value="<?php echo $tanggal_awal; ?>" required>
     Sampai Tanggal:
-    <input type="date" name="tanggal_akhir"
-    value="<?php echo $tanggal_akhir; ?>" required>
-
+    <input type="date" name="tanggal_akhir" value="<?php echo $tanggal_akhir; ?>" required>
     <button type="submit" name="cari">Cari</button>
-
     <a href="riwayat.php">Reset</a>
-
 </form>
 
 <br>
-
 <table border="1" cellpadding="8">
-
 <tr>
     <th>No</th>
     <th>Kode Transaksi</th>
